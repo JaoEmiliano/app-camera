@@ -1,50 +1,42 @@
-# Welcome to your Expo app 👋
+# Trabalho CAM
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+App Expo que permite capturar e salvar fotos com geolocalização em SQLite.
 
-## Get started
+## Funcionalidades
 
-1. Install dependencies
+- Adicionar nova imagem usando câmera ou galeria
+- Capturar localização atual no momento do cadastro
+- Salvar dados no SQLite: título, URI da imagem, latitude, longitude e data
+- Listar todas as imagens em uma galeria
+- Exibir imagens em um mapa com marcadores
+- Mostrar callout com miniatura e título
+- Excluir fotos da galeria
 
-   ```bash
-   npm install
-   ```
+## Estrutura do projeto
 
-2. Start the app
+- `app/` - telas do Expo Router
+  - `add.tsx` - tela de cadastro de fotos
+  - `gallery.tsx` - tela de listagem de fotos
+  - `map.tsx` - tela de mapa com marcadores
+  - `_layout.tsx` - navegação com abas
+- `database/` - configuração do banco SQLite
+  - `database.ts` - inicialização do banco e criação da tabela
+  - `repositories/photosRepository.ts` - operações CRUD
+- `types/Photos.ts` - tipo `Photo`
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Instalação
 
 ```bash
-npm run reset-project
+npm install
+npm run start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Como usar
 
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+1. Abrir o app
+2. Ir para `Galeria`
+3. Tocar em `Adicionar imagem`
+4. Informar título e escolher foto
+5. Permitir acesso à localização
+6. Salvar foto
+7. Verificar o marcador no `Mapa`
